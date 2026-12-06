@@ -1,5 +1,5 @@
 // using: imports the namespace of our DTOs (API contracts),
-// i.e. the Contracts/CreateRecordRequest.cs file in this project.
+// i.e. the Contracts/CreateCaptureRequest.cs file in this project.
 using Capstone.ThoughtsLog.Controllers.Contracts;
 using Capstone.ThoughtsLog.Domain.Entities;
 
