@@ -1,6 +1,10 @@
 @CapstoneThoughtsLogControllers_HostAddress = http://localhost:5156
 
-GET {{CapstoneThoughtsLogControllers_HostAddress}}/weatherforecast/
-Accept: application/json
+POST {{CapstoneThoughtsLogControllers_HostAddress}}/record
+Content-Type: application/json
+
+{
+  "text": "Ero assorto nel codice e ho perso 20 minuti su TikTok"
+}
 
 ###
