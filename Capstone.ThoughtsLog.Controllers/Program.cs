@@ -1,6 +1,7 @@
 // using: imports the namespace of our DTOs (API contracts),
 // i.e. the Contracts/CreateCaptureRequest.cs file in this project.
 using Capstone.ThoughtsLog.Controllers.Contracts;
+using Capstone.ThoughtsLog.Domain.Entities;
 
 // Creates the web application "builder": reads configuration
 // (appsettings.json, environment variables, command line) and prepares services.
@@ -31,14 +32,8 @@ app.UseHttpsRedirection();
 // Reference: https://learn.microsoft.com/aspnet/core/fundamentals/minimal-apis/
 app.MapPost("/capture", (CreateCaptureRequest request) =>
 {
-    // Creates an anonymous object with the capture data to return to the client.
-    // (Id is hardcoded: in the future it will come from storage.)
-    var capture = new
-    {
-        Id = 1,
-        request.Text,
-        CreatedAt = DateTime.Now
-    };
+    // Creates a Capture object
+    var capture = Capture.CreateCapture(request.Text);
 
     // Returns HTTP 201 "Created": includes the Location header
     // with the URL of the newly created resource, plus its content in the body.
