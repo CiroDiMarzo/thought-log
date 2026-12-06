@@ -42,7 +42,7 @@ public class Capture
     /// subcategory and how long the user was distracted for this capture.
     /// </summary>
     /// <param name="category">The category of the capture.</param>
-    /// <param name="subCategory">The subcateogry of the capture</param>
+    /// <param name="subCategory">The subcategory of the capture</param>
     /// <param name="duration">How long the user was distracted from this capture, extracted from the audio itself.</param>
     public void SetProcessed(string category, string subCategory, TimeSpan duration)
     {
