@@ -10,7 +10,7 @@ public class Capture
 
     public DateTime CreatedAt { get; private set; }
 
-    public CaptureStatus CaptureStatus { get; private set; }
+    public CaptureStatus Status { get; private set; }
 
     public string? Category { get; private set; }
 
@@ -33,7 +33,7 @@ public class Capture
             Id = Guid.NewGuid(),
             Text = text,
             CreatedAt = DateTime.UtcNow,
-            CaptureStatus = CaptureStatus.New
+            Status = CaptureStatus.New
         };
     }
 
@@ -42,24 +42,31 @@ public class Capture
     /// subcategory and how long the user was distracted for this capture.
     /// </summary>
     /// <param name="category">The category of the capture.</param>
-    /// <param name="subCategory">The sub-cateogry of the capture</param>
+    /// <param name="subCategory">The subcateogry of the capture</param>
     /// <param name="duration">How long the user was distracted from this capture, extracted from the audio itself.</param>
     public void SetProcessed(string category, string subCategory, TimeSpan duration)
     {
         ArgumentException.ThrowIfNullOrEmpty(category, nameof(category));
         ArgumentException.ThrowIfNullOrEmpty(subCategory, nameof(subCategory));
-        
+
+        if (Status != CaptureStatus.Saved || Status != CaptureStatus.Processed)
+            throw new InvalidOperationException($"A capture can only be marked as Processed if its status is Saved or Processed. Current status {Status}");
+
         Category = category;
         SubCategory = subCategory;
         Duration = duration;
-        CaptureStatus = CaptureStatus.Processed;
+        Status = CaptureStatus.Processed;
     }
 
+    /// <summary>
+    /// When the capture is saved to the database but it's still not processed.
+    /// </summary>
+    /// <param name="storagePath"></param>
     public void SetSaved(string storagePath)
     {
         ArgumentException.ThrowIfNullOrEmpty(storagePath, nameof(storagePath));
 
-        CaptureStatus = CaptureStatus.Saved;
+        Status = CaptureStatus.Saved;
         StoragePath = storagePath;
     }
 }
