@@ -37,7 +37,7 @@ app.MapPost("/capture", (CreateCaptureRequest request) =>
     {
         Id = 1,
         request.Text,
-        CreatedAy = DateTime.Now
+        CreatedAt = DateTime.Now
     };
 
     // Returns HTTP 201 "Created": includes the Location header
