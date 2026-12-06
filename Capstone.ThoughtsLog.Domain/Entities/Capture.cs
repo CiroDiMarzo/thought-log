@@ -48,6 +48,8 @@ public class Capture
     {
         ArgumentException.ThrowIfNullOrEmpty(category, nameof(category));
         ArgumentException.ThrowIfNullOrEmpty(subCategory, nameof(subCategory));
+        if (duration <= TimeSpan.Zero)
+            throw new ArgumentOutOfRangeException(nameof(duration), "Duration must be greater than zero.");
         
         if (duration == default)
             throw new InvalidOperationException($"The duration of the capture cannot be {default(TimeSpan)}");

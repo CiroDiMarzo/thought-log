@@ -27,7 +27,7 @@ if (app.Environment.IsDevelopment())
 // Reference: https://learn.microsoft.com/aspnet/core/security/enforcing-ssl/
 app.UseHttpsRedirection();
 
-// Defines a minimal endpoint: answers HTTP POST requests on the /record URL.
+// Defines a minimal endpoint: answers HTTP POST requests on the /capture URL.
 // The "request" parameter is automatically deserialized from the JSON body.
 // Reference: https://learn.microsoft.com/aspnet/core/fundamentals/minimal-apis/
 app.MapPost("/capture", (CreateCaptureRequest request) =>
@@ -44,9 +44,3 @@ app.MapPost("/capture", (CreateCaptureRequest request) =>
 // Starts the web server and puts the app in listening mode.
 // The program keeps running until stopped (e.g. Ctrl+C).
 app.Run();
-
-// Leftover record from the "weatherforecast" template: no longer used by any endpoint.
-record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
-{
-    public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
-}
