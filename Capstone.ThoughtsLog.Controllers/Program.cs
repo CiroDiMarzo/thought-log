@@ -29,11 +29,11 @@ app.UseHttpsRedirection();
 // Defines a minimal endpoint: answers HTTP POST requests on the /record URL.
 // The "request" parameter is automatically deserialized from the JSON body.
 // Reference: https://learn.microsoft.com/aspnet/core/fundamentals/minimal-apis/
-app.MapPost("/record", (CreateRecordRequest request) =>
+app.MapPost("/capture", (CreateCaptureRequest request) =>
 {
     // Creates an anonymous object with the capture data to return to the client.
     // (Id is hardcoded: in the future it will come from storage.)
-    var record = new
+    var capture = new
     {
         Id = 1,
         request.Text,
@@ -43,7 +43,7 @@ app.MapPost("/record", (CreateRecordRequest request) =>
     // Returns HTTP 201 "Created": includes the Location header
     // with the URL of the newly created resource, plus its content in the body.
     // Reference: https://learn.microsoft.com/aspnet/core/fundamentals/minimal-apis/responses/
-    return Results.Created($"/record/{record.Id}", record);
+    return Results.Created($"/capture/{capture.Id}", capture);
 });
 
 // Starts the web server and puts the app in listening mode.

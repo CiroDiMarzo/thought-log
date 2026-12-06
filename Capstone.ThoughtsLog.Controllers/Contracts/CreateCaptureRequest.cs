@@ -1,2 +1,2 @@
 namespace Capstone.ThoughtsLog.Controllers.Contracts;
-public record CreateRecordRequest(string Text);
+public record CreateCaptureRequest(string Text);

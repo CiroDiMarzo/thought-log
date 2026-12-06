@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="Capstone.ThoughtsLog.Controllers/Capstone.ThoughtsLog.Controllers.csproj" />
+  <Project Path="Capstone.ThoughtsLog.Domain/Capstone.ThoughtsLog.Domain.csproj" />
 </Solution>
