@@ -7,8 +7,8 @@ public class CaptureTests
 {
     private static string _category = "category1";
     private static string _subCategory = "subCategory1";
-    private static string _text = $"I was distracted with social media for {_duration} minutes";
     private static int _duration = 20;
+    private static string _text = $"I was distracted with social media for {_duration} minutes";
 
     private static string _storage = "storage1";
 
@@ -29,7 +29,7 @@ public class CaptureTests
     public void SetProcessed_WithDefaultDuration_Throws()
     {
         var capture = Capture.CreateCapture(_text);
-        Assert.Throws<InvalidOperationException>(() => capture.SetProcessed(_category, _subCategory, default));
+        Assert.Throws<ArgumentOutOfRangeException>(() => capture.SetProcessed(_category, _subCategory, default));
     }
 
     [Fact]
