@@ -48,7 +48,10 @@ public class Capture
     {
         ArgumentException.ThrowIfNullOrEmpty(category, nameof(category));
         ArgumentException.ThrowIfNullOrEmpty(subCategory, nameof(subCategory));
-
+        
+        if (duration == default)
+            throw new InvalidOperationException($"The duration of the capture cannot be {default(TimeSpan)}");
+            
         if (Status != CaptureStatus.Saved && Status != CaptureStatus.Processed)
             throw new InvalidOperationException($"A capture can only be marked as Processed if its status is Saved or Processed. Current status {Status}");
 
