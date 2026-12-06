@@ -1,0 +1,6 @@
+@CapstoneThoughtsLogControllers_HostAddress = http://localhost:5156
+
+GET {{CapstoneThoughtsLogControllers_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
