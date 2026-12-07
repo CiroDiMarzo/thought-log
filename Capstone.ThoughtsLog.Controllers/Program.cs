@@ -35,15 +35,25 @@ app.UseHttpsRedirection();
 // Defines a minimal endpoint: answers HTTP POST requests on the /capture URL.
 // The "request" parameter is automatically deserialized from the JSON body.
 // Reference: https://learn.microsoft.com/aspnet/core/fundamentals/minimal-apis/
-app.MapPost("/capture", (CreateCaptureRequest request) =>
+app.MapPost("/capture", (CreateCaptureRequest request,
+    IDurationExtractor durationExtractor,
+    ICategoriesExtractor categoriesExtractor) =>
 {
     // Creates a Capture object
     var capture = Capture.CreateCapture(request.Text);
 
+    var duration = durationExtractor.ExtractDuration(capture);
+    var node = categoriesExtractor.ExtractCategories(capture);
+
     // Returns HTTP 201 "Created": includes the Location header
     // with the URL of the newly created resource, plus its content in the body.
     // Reference: https://learn.microsoft.com/aspnet/core/fundamentals/minimal-apis/responses/
-    return Results.Created($"/capture/{capture.Id}", capture);
+    return Results.Created($"/capture/{capture.Id}", new
+    {
+        capture,
+        duration,
+        node
+    });
 });
 
 // Starts the web server and puts the app in listening mode.
