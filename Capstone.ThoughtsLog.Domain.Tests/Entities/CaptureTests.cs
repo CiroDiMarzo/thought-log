@@ -65,13 +65,12 @@ public class CaptureTests
     [Theory]
     [InlineData(0)]
     [InlineData(-1)]
-    public void SetSaved_WithUnCorrectArgument_SetsStatusSaved(long minutes)
+    public void SetProcessed_WithNonZeroArgument_SetsStatusSaved(long minutes)
     {
         // Given
         var capture = Capture.CreateCapture(_text);
-        capture.SetProcessed(new Classification(_category, _subCategory), TimeSpan.FromMinutes(minutes));
         // When    
         // Then
-        Assert.Throws<ArgumentOutOfRangeException>(() => capture.SetSaved(_storage));
+        Assert.Throws<ArgumentOutOfRangeException>(() => capture.SetProcessed(new Classification(_category, _subCategory), TimeSpan.FromMinutes(minutes)));
     }
 }
