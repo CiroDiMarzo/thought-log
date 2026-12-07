@@ -1,9 +1,5 @@
 <Solution>
-<<<<<<< HEAD
   <Project Path="Capstone.ThoughtsLog.Api/Capstone.ThoughtsLog.Api.csproj" />
-=======
-  <Project Path="Capstone.ThoughtsLog.Api/Capstone.ThoughtsLog.Controllers.csproj" />
->>>>>>> de2d8b5 (Applied refactoring)
   <Project Path="Capstone.ThoughtsLog.Domain.Tests/Capstone.ThoughtsLog.Domain.Tests.csproj" />
   <Project Path="Capstone.ThoughtsLog.Domain/Capstone.ThoughtsLog.Domain.csproj" />
   <Project Path="Capstone.ThoughtsLog.Infrastructure/Capstone.ThoughtsLog.Infrastructure.csproj" />
