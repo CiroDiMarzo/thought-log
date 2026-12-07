@@ -1,3 +1,5 @@
+namespace Capstone.ThoughtsLog.Domain.Entities;
+
 public sealed class TaxonomyNode
 {
     public Guid Id { get; }
