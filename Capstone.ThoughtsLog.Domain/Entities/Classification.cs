@@ -1,0 +1,1 @@
+public record Classification(string Category, string SubCategory);

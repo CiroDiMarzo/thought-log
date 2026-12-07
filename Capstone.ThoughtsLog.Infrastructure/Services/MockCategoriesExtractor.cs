@@ -3,10 +3,10 @@ using Capstone.ThoughtsLog.Domain.Services;
 
 namespace Capstone.ThoughtsLog.Infrastructure.Services;
 
-public class MockCategoriesExtractor : ICategoriesExtractor
+public class MockClassificationExtractor : IClassificationExtractor
 {
     private TaxonomyNode _root;
-    public MockCategoriesExtractor()
+    public MockClassificationExtractor()
     {
         _root = new TaxonomyNode("root", 0, ReadOnlyMemory<float>.Empty);
         var random = new Random();
@@ -47,20 +47,14 @@ public class MockCategoriesExtractor : ICategoriesExtractor
         c6.AddChild("messaggi", new ReadOnlyMemory<float>([random.NextSingle()]));
     }
 
-    public TaxonomyNode ExtractCategories(Capture capture)
+    public Classification ExtractClassification(Capture capture)
     {
         ArgumentNullException.ThrowIfNull(capture, nameof(capture));
 
         var random = new Random();
-
-        var root = new TaxonomyNode("root", 0, ReadOnlyMemory<float>.Empty);
-
         var c1 = _root.Children.ElementAt(random.Next(0, _root.Children.Count));
-        var c1_copy = root.AddChild(c1.Label, c1.Embedding);
-
         var c2 = c1.Children.ElementAt(random.Next(0, c1.Children.Count));
-        c1_copy.AddChild(c2.Label, c2.Embedding);
 
-        return root;
+        return new Classification(c1.Label, c2.Label);
     }
 }

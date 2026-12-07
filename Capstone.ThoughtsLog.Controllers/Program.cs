@@ -15,7 +15,7 @@ var builder = WebApplication.CreateBuilder(args);
 // Reference: https://learn.microsoft.com/aspnet/core/fundamentals/openapi/
 builder.Services.AddOpenApi();
 
-builder.Services.AddSingleton<ICategoriesExtractor, MockCategoriesExtractor>();
+builder.Services.AddSingleton<IClassificationExtractor, MockClassificationExtractor>();
 builder.Services.AddSingleton<IDurationExtractor, MockDurationExtractor>();
 
 // Builds the actual app instance: from here on, "app" is our WebApplication.
@@ -37,24 +37,20 @@ app.UseHttpsRedirection();
 // Reference: https://learn.microsoft.com/aspnet/core/fundamentals/minimal-apis/
 app.MapPost("/capture", (CreateCaptureRequest request,
     IDurationExtractor durationExtractor,
-    ICategoriesExtractor categoriesExtractor) =>
+    IClassificationExtractor categoriesExtractor) =>
 {
     // Creates a Capture object
     var capture = Capture.CreateCapture(request.Text);
     capture.SetSaved($"storageAccount");
 
     var duration = durationExtractor.ExtractDuration(capture);
-    var node = categoriesExtractor.ExtractCategories(capture);
+    var classification = categoriesExtractor.ExtractClassification(capture);
+    capture.SetProcessed(classification.Category, classification.SubCategory, duration);
 
     // Returns HTTP 201 "Created": includes the Location header
     // with the URL of the newly created resource, plus its content in the body.
     // Reference: https://learn.microsoft.com/aspnet/core/fundamentals/minimal-apis/responses/
-    return Results.Created($"/capture/{capture.Id}", new
-    {
-        capture,
-        duration,
-        node
-    });
+    return Results.Created($"/capture/{capture.Id}", capture);
 });
 
 // Starts the web server and puts the app in listening mode.
