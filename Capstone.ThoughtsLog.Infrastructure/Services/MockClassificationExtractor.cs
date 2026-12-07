@@ -7,7 +7,7 @@ public class MockClassificationExtractor : IClassificationExtractor
 {
     private TaxonomyNode _root;
 
-    private static Random random = new(); 
+    private static Random random = Random.Shared;
     public MockClassificationExtractor()
     {
         _root = new TaxonomyNode("root", 0, ReadOnlyMemory<float>.Empty);
