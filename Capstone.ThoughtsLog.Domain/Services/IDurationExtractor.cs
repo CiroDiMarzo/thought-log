@@ -1,3 +1,5 @@
+using Capstone.ThoughtsLog.Domain.Entities;
+
 namespace Capstone.ThoughtsLog.Domain.Services;
 
 /// <summary>
@@ -9,6 +11,6 @@ public interface IDurationExtractor
     /// <summary>
     /// Returns the distraction duration contained in the capture message.
     /// </summary>
-    /// <param name="message">The transcribed text of the capture.</param>
-    TimeSpan ExtractDuration(string message);
+    /// <param name="capture">The capture to extract the duration from.</param>
+    TimeSpan ExtractDuration(Capture capture);
 }
