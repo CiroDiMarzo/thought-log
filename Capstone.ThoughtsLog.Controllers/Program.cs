@@ -41,7 +41,7 @@ app.MapPost("/capture", (CreateCaptureRequest request,
 {
     // Creates a Capture object
     var capture = Capture.CreateCapture(request.Text);
-    capture.SetSaved($"storageAccount");
+    capture.SetSaved("storageAccount"); // placeholder path until blob storage is wired up
 
     var duration = durationExtractor.ExtractDuration(capture);
     var classification = categoriesExtractor.ExtractClassification(capture);
