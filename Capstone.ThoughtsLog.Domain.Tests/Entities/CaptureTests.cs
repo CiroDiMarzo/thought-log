@@ -1,7 +1,7 @@
 ﻿using Capstone.ThoughtsLog.Domain.Entities;
 using Capstone.ThoughtsLog.Domain.Enums;
 
-namespace Capstone.ThoughtsLog.Domain.Test;
+namespace Capstone.ThoughtsLog.Domain.Test.Entities;
 
 public class CaptureTests
 {
