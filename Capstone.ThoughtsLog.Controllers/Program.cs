@@ -41,6 +41,7 @@ app.MapPost("/capture", (CreateCaptureRequest request,
 {
     // Creates a Capture object
     var capture = Capture.CreateCapture(request.Text);
+    capture.SetSaved($"storageAccount");
 
     var duration = durationExtractor.ExtractDuration(capture);
     var node = categoriesExtractor.ExtractCategories(capture);
