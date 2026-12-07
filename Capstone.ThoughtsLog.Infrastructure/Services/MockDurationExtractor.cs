@@ -5,10 +5,9 @@ namespace Capstone.ThoughtsLog.Infrastructure.Services;
 
 public class MockDurationExtractor : IDurationExtractor
 {
+    private static Random random = new();
     public TimeSpan ExtractDuration(Capture capture)
     {
-        var random = new Random();
-
         return TimeSpan.FromMinutes(random.NextInt64(1, 20));
     }
 }

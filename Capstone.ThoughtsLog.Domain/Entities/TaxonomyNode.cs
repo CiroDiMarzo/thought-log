@@ -22,11 +22,11 @@ public sealed class TaxonomyNode
         => (Label, Level, Embedding) = (label, level, embedding);
 
     /// <summary>Tries to find a direct child by label (case-insensitive).</summary>
-    public bool TryGetChild(string normalizedLabel, out TaxonomyNode node)
+    public bool TryGetChild(string label, out TaxonomyNode node)
     {
-        ArgumentException.ThrowIfNullOrEmpty(normalizedLabel, nameof(normalizedLabel));
+        ArgumentException.ThrowIfNullOrEmpty(label, nameof(label));
 
-        return _childrenByLabel.TryGetValue(normalizedLabel, out node!);
+        return _childrenByLabel.TryGetValue(Normalize(label), out node!);
     }
 
     /// <summary>Adds and returns a new child node at Level + 1.</summary>

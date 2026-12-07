@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace Capstone.ThoughtsLog.Controllers.Contracts;
+namespace Capstone.ThoughtsLog.Api.Contracts;
 
 /// <summary>
 /// Request body for creating a new attention capture.
