@@ -1,5 +1,9 @@
 namespace Capstone.ThoughtsLog.Domain.Entities;
 
+/// <summary>
+/// A node in the category taxonomy tree (e.g. root -> distrazione -> social).
+/// Each node carries an embedding vector, simulating what an AI classifier would produce.
+/// </summary>
 public sealed class TaxonomyNode
 {
     public Guid Id { get; }
@@ -11,11 +15,13 @@ public sealed class TaxonomyNode
     private readonly Dictionary<string, TaxonomyNode> _childrenByLabel
         = new(StringComparer.OrdinalIgnoreCase);
 
+    /// <summary>Child nodes, keyed by normalized label.</summary>
     public IReadOnlyCollection<TaxonomyNode> Children => _childrenByLabel.Values;
 
     public TaxonomyNode(string label, int level, ReadOnlyMemory<float> embedding)
         => (Label, Level, Embedding) = (label, level, embedding);
 
+    /// <summary>Tries to find a direct child by label (case-insensitive).</summary>
     public bool TryGetChild(string normalizedLabel, out TaxonomyNode node)
     {
         ArgumentException.ThrowIfNullOrEmpty(normalizedLabel, nameof(normalizedLabel));
@@ -23,6 +29,7 @@ public sealed class TaxonomyNode
         return _childrenByLabel.TryGetValue(normalizedLabel, out node!);
     }
 
+    /// <summary>Adds and returns a new child node at Level + 1.</summary>
     public TaxonomyNode AddChild(string label, ReadOnlyMemory<float> embedding)
     {
         ArgumentException.ThrowIfNullOrEmpty(label, nameof(label));
