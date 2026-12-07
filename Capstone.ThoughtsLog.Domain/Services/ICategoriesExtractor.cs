@@ -1,6 +1,8 @@
+using Capstone.ThoughtsLog.Domain.Entities;
+
 namespace Capstone.ThoughtsLog.Domain.Services;
 
-public interface ICategoresExtractor
+public interface ICategoriesExtractor
 {
-    TaxonomyNode ExtractCategories(string message);
+    TaxonomyNode ExtractCategories(Capture capture);
 }

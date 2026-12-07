@@ -1,8 +1,9 @@
+using Capstone.ThoughtsLog.Domain.Entities;
 using Capstone.ThoughtsLog.Domain.Services;
 
 namespace Capstone.ThoughtsLog.Infrastructure.Services;
 
-public class MockCategoriesExtractor : ICategoresExtractor
+public class MockCategoriesExtractor : ICategoriesExtractor
 {
     private TaxonomyNode _root;
     public MockCategoriesExtractor()
@@ -46,18 +47,18 @@ public class MockCategoriesExtractor : ICategoresExtractor
         c6.AddChild("messaggi", new ReadOnlyMemory<float>([random.NextSingle()]));
     }
 
-    public TaxonomyNode ExtractCategories(string message)
+    public TaxonomyNode ExtractCategories(Capture capture)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(message, nameof(message));
+        ArgumentNullException.ThrowIfNull(capture, nameof(capture));
 
         var random = new Random();
 
         var root = new TaxonomyNode("root", 0, ReadOnlyMemory<float>.Empty);
 
-        var c1 = _root.Children.ElementAt(random.Next(0, _root.Children.Count - 1));
+        var c1 = _root.Children.ElementAt(random.Next(0, _root.Children.Count));
         var c1_copy = root.AddChild(c1.Label, c1.Embedding);
 
-        var c2 = c1.Children.ElementAt(random.Next(0, c1.Children.Count - 1));
+        var c2 = c1.Children.ElementAt(random.Next(0, c1.Children.Count));
         c1_copy.AddChild(c2.Label, c2.Embedding);
 
         return root;
