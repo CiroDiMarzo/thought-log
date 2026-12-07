@@ -6,10 +6,11 @@ namespace Capstone.ThoughtsLog.Infrastructure.Services;
 public class MockClassificationExtractor : IClassificationExtractor
 {
     private TaxonomyNode _root;
+
+    private static Random random = new(); 
     public MockClassificationExtractor()
     {
         _root = new TaxonomyNode("root", 0, ReadOnlyMemory<float>.Empty);
-        var random = new Random();
         
         var c1 = _root.AddChild("distrazione", new ReadOnlyMemory<float>([random.NextSingle()]));
         c1.AddChild("social", new ReadOnlyMemory<float>([random.NextSingle()]));
@@ -51,7 +52,6 @@ public class MockClassificationExtractor : IClassificationExtractor
     {
         ArgumentNullException.ThrowIfNull(capture, nameof(capture));
 
-        var random = new Random();
         var c1 = _root.Children.ElementAt(random.Next(0, _root.Children.Count));
         var c2 = c1.Children.ElementAt(random.Next(0, c1.Children.Count));
 

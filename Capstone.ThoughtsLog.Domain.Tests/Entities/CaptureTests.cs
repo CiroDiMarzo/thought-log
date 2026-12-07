@@ -1,7 +1,7 @@
 ﻿using Capstone.ThoughtsLog.Domain.Entities;
 using Capstone.ThoughtsLog.Domain.Enums;
 
-namespace Capstone.ThoughtsLog.Domain.Test.Entities;
+namespace Capstone.ThoughtsLog.Domain.Tests.Entities;
 
 public class CaptureTests
 {
@@ -29,7 +29,7 @@ public class CaptureTests
     public void SetProcessed_WithDefaultDuration_Throws()
     {
         var capture = Capture.CreateCapture(_text);
-        Assert.Throws<ArgumentOutOfRangeException>(() => capture.SetProcessed(new Classification(_category, _subCategory), default));
+        Assert.Throws<InvalidOperationException>(() => capture.SetProcessed(new Classification(_category, _subCategory), default));
     }
 
     [Fact]

@@ -1,5 +1,5 @@
 <Solution>
-  <Project Path="Capstone.ThoughtsLog.Controllers/Capstone.ThoughtsLog.Controllers.csproj" />
+  <Project Path="Capstone.ThoughtsLog.Api/Capstone.ThoughtsLog.Controllers.csproj" />
   <Project Path="Capstone.ThoughtsLog.Domain.Tests/Capstone.ThoughtsLog.Domain.Tests.csproj" />
   <Project Path="Capstone.ThoughtsLog.Domain/Capstone.ThoughtsLog.Domain.csproj" />
   <Project Path="Capstone.ThoughtsLog.Infrastructure/Capstone.ThoughtsLog.Infrastructure.csproj" />

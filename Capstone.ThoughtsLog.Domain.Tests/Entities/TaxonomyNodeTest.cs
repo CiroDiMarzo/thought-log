@@ -1,6 +1,6 @@
 using Capstone.ThoughtsLog.Domain.Entities;
 
-namespace Capstone.ThoughtsLog.Domain.Test.Entities;
+namespace Capstone.ThoughtsLog.Domain.Tests.Entities;
 
 public class TaxonomyNodeTest
 {

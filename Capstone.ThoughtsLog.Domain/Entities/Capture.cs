@@ -47,8 +47,6 @@ public class Capture
         ArgumentNullException.ThrowIfNull(classification, nameof(classification));
         ArgumentException.ThrowIfNullOrEmpty(classification.Category, nameof(classification.Category));
         ArgumentException.ThrowIfNullOrEmpty(classification.SubCategory, nameof(classification.SubCategory));
-        if (duration <= TimeSpan.Zero)
-            throw new ArgumentOutOfRangeException(nameof(duration), "Duration must be greater than zero.");
         
         if (duration == default)
             throw new InvalidOperationException($"The duration of the capture cannot be {default(TimeSpan)}");
@@ -68,6 +66,9 @@ public class Capture
     public void SetSaved(string storagePath)
     {
         ArgumentException.ThrowIfNullOrEmpty(storagePath, nameof(storagePath));
+
+        if(Status != CaptureStatus.New)
+            throw new InvalidOperationException($"A capture can only be marked as Saved when the status is New");
 
         Status = CaptureStatus.Saved;
         StoragePath = storagePath;

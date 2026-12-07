@@ -1,6 +1,6 @@
 // using: imports the namespace of our DTOs (API contracts),
 // i.e. the Contracts/CreateCaptureRequest.cs file in this project.
-using Capstone.ThoughtsLog.Controllers.Contracts;
+using Capstone.ThoughtsLog.Api.Contracts;
 using Capstone.ThoughtsLog.Domain.Entities;
 using Capstone.ThoughtsLog.Domain.Services;
 using Capstone.ThoughtsLog.Infrastructure.Services;
@@ -50,6 +50,7 @@ app.MapPost("/capture", (CreateCaptureRequest request,
     // Returns HTTP 201 "Created": includes the Location header
     // with the URL of the newly created resource, plus its content in the body.
     // Reference: https://learn.microsoft.com/aspnet/core/fundamentals/minimal-apis/responses/
+    // TODO: create a GET endpoint to avoid 404 errors on this address.
     return Results.Created($"/capture/{capture.Id}", capture);
 });
 
