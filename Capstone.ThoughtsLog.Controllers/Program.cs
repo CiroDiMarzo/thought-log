@@ -45,7 +45,7 @@ app.MapPost("/capture", (CreateCaptureRequest request,
 
     var duration = durationExtractor.ExtractDuration(capture);
     var classification = categoriesExtractor.ExtractClassification(capture);
-    capture.SetProcessed(classification.Category, classification.SubCategory, duration);
+    capture.SetProcessed(classification, duration);
 
     // Returns HTTP 201 "Created": includes the Location header
     // with the URL of the newly created resource, plus its content in the body.
