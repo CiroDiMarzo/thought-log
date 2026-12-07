@@ -1,0 +1,10 @@
+@CapstoneThoughtsLogControllers_HostAddress = http://localhost:5156
+
+POST {{CapstoneThoughtsLogControllers_HostAddress}}/capture
+Content-Type: application/json
+
+{
+  "text": "Ero assorto nel codice e ho perso 20 minuti su TikTok"
+}
+
+###
