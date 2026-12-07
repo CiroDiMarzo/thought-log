@@ -2,6 +2,8 @@
 // i.e. the Contracts/CreateCaptureRequest.cs file in this project.
 using Capstone.ThoughtsLog.Controllers.Contracts;
 using Capstone.ThoughtsLog.Domain.Entities;
+using Capstone.ThoughtsLog.Domain.Services;
+using Capstone.ThoughtsLog.Infrastructure.Services;
 
 // Creates the web application "builder": reads configuration
 // (appsettings.json, environment variables, command line) and prepares services.
@@ -12,6 +14,9 @@ var builder = WebApplication.CreateBuilder(args);
 // used to document/test the endpoints (e.g. /openapi/v1.json).
 // Reference: https://learn.microsoft.com/aspnet/core/fundamentals/openapi/
 builder.Services.AddOpenApi();
+
+builder.Services.AddSingleton<ICategoriesExtractor, MockCategoriesExtractor>();
+builder.Services.AddSingleton<IDurationExtractor, MockDurationExtractor>();
 
 // Builds the actual app instance: from here on, "app" is our WebApplication.
 var app = builder.Build();
