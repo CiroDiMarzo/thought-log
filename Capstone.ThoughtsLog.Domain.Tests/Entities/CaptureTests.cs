@@ -65,7 +65,7 @@ public class CaptureTests
     [Theory]
     [InlineData(0)]
     [InlineData(-1)]
-    public void SetProcessed_WithNonZeroArgument_SetsStatusSaved(long minutes)
+    public void SetProcessed_WithNonPositiveDuration_Throws(long minutes)
     {
         // Given
         var capture = Capture.CreateCapture(_text);
