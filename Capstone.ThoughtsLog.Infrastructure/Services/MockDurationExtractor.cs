@@ -9,6 +9,6 @@ public class MockDurationExtractor : IDurationExtractor
     {
         var random = new Random();
 
-        return TimeSpan.FromSeconds(random.NextInt64(1, 20));
+        return TimeSpan.FromMinutes(random.NextInt64(1, 20));
     }
 }
