@@ -12,6 +12,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Capstone.ThoughtsLog.Domain\Capstone.ThoughtsLog.Domain.csproj" />
+    <ProjectReference Include="..\Capstone.ThoughtsLog.Infrastructure\Capstone.ThoughtsLog.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>
