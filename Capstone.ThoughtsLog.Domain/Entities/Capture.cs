@@ -12,9 +12,7 @@ public class Capture
 
     public CaptureStatus Status { get; private set; }
 
-    public string? Category { get; private set; }
-
-    public string? SubCategory { get; private set; }
+    public Classification? Classification { get; private set; }
 
     public string? StoragePath { get; private set; }
 
@@ -44,10 +42,11 @@ public class Capture
     /// <param name="category">The category of the capture.</param>
     /// <param name="subCategory">The subcategory of the capture</param>
     /// <param name="duration">How long the user was distracted from this capture, extracted from the audio itself.</param>
-    public void SetProcessed(string category, string subCategory, TimeSpan duration)
+    public void SetProcessed(Classification classification, TimeSpan duration)
     {
-        ArgumentException.ThrowIfNullOrEmpty(category, nameof(category));
-        ArgumentException.ThrowIfNullOrEmpty(subCategory, nameof(subCategory));
+        ArgumentNullException.ThrowIfNull(classification, nameof(classification));
+        ArgumentException.ThrowIfNullOrEmpty(classification.Category, nameof(classification.Category));
+        ArgumentException.ThrowIfNullOrEmpty(classification.SubCategory, nameof(classification.SubCategory));
         if (duration <= TimeSpan.Zero)
             throw new ArgumentOutOfRangeException(nameof(duration), "Duration must be greater than zero.");
         
@@ -57,8 +56,7 @@ public class Capture
         if (Status != CaptureStatus.Saved && Status != CaptureStatus.Processed)
             throw new InvalidOperationException($"A capture can only be marked as Processed if its status is Saved or Processed. Current status {Status}");
 
-        Category = category;
-        SubCategory = subCategory;
+        Classification = classification;
         Duration = duration;
         Status = CaptureStatus.Processed;
     }

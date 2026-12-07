@@ -22,14 +22,14 @@ public class CaptureTests
     public void SetProcessed_WithWrongStatus_Throws()
     {
         var capture = Capture.CreateCapture(_text);
-        Assert.Throws<InvalidOperationException>(() => capture.SetProcessed(_category, _subCategory, TimeSpan.FromMinutes(_duration)));
+        Assert.Throws<InvalidOperationException>(() => capture.SetProcessed(new Classification(_category, _subCategory), TimeSpan.FromMinutes(_duration)));
     }
 
     [Fact]
     public void SetProcessed_WithDefaultDuration_Throws()
     {
         var capture = Capture.CreateCapture(_text);
-        Assert.Throws<ArgumentOutOfRangeException>(() => capture.SetProcessed(_category, _subCategory, default));
+        Assert.Throws<ArgumentOutOfRangeException>(() => capture.SetProcessed(new Classification(_category, _subCategory), default));
     }
 
     [Fact]
@@ -39,7 +39,7 @@ public class CaptureTests
         var capture = Capture.CreateCapture(_text);
         capture.SetSaved(_storage);
         // When
-        capture.SetProcessed(_category, _subCategory, TimeSpan.FromMinutes(_duration));
+        capture.SetProcessed(new Classification(_category, _subCategory), TimeSpan.FromMinutes(_duration));
         // Then
         Assert.Equal(CaptureStatus.Processed, capture.Status);
     }

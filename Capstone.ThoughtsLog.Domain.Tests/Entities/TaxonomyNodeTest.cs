@@ -25,7 +25,7 @@ public class TaxonomyNodeTest
         // Given
         TaxonomyNode root = new TaxonomyNode("root", 0, ReadOnlyMemory<float>.Empty);
         // When, Then
-        Assert.Throws<ArgumentNullException>(() => root.AddChild(null, ReadOnlyMemory<float>.Empty));
+        Assert.Throws<ArgumentNullException>(() => root.AddChild(null!, ReadOnlyMemory<float>.Empty));
     }
 
     [Fact]
@@ -44,7 +44,7 @@ public class TaxonomyNodeTest
         TaxonomyNode root = new TaxonomyNode("root", 0, ReadOnlyMemory<float>.Empty);
         TaxonomyNode child;
         // When, Then
-        Assert.Throws<ArgumentNullException>(() => root.TryGetChild(null, out child));
+        Assert.Throws<ArgumentNullException>(() => root.TryGetChild(null!, out child));
     }
 
     [Fact]
